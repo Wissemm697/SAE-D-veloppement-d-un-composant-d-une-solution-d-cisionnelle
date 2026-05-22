@@ -1,1 +1,1 @@
-SELECT * FROM public.factpoprevenu LIMIT 10;
+TRUNCATE TABLE public.base_etablissements;

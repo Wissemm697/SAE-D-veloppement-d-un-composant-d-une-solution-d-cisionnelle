@@ -489,13 +489,18 @@
   </connection>
   <order>
     <hop>
-      <from>Lire base etablissement</from>
-      <to>Altération structure flux</to>
+      <from>Altération structure flux</from>
+      <to>Insertion dans SAS etablissement</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Altération structure flux</from>
-      <to>Insertion dans SAS etablissement</to>
+      <from>Lire base etablissement</from>
+      <to>Manipulation de chaînes de caractères</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Manipulation de chaînes de caractères</from>
+      <to>Altération structure flux</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -644,7 +649,7 @@
         <rename>coordinates_street</rename>
       </field>
       <field>
-        <name>coordinates.postcode</name>
+        <name>codepostal</name>
         <rename>coordinates_postcode</rename>
       </field>
       <field>
@@ -803,6 +808,50 @@
     </remotesteps>
     <GUI>
       <xloc>400</xloc>
+      <yloc>208</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Insertion dans SAS etablissement</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <schema>public</schema>
+    <table>base_etablissements</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>N</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>560</xloc>
       <yloc>208</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1613,14 +1662,14 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>256</xloc>
+      <xloc>128</xloc>
       <yloc>208</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>Insertion dans SAS etablissement</name>
-    <type>TableOutput</type>
+    <name>Manipulation de chaînes de caractères</name>
+    <type>StringOperations</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -1629,24 +1678,20 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>Ehpad</connection>
-    <schema>public</schema>
-    <table>base_etablissements</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>N</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
     <fields>
+      <field>
+        <in_stream_name>coordinates.postcode</in_stream_name>
+        <out_stream_name>codepostal</out_stream_name>
+        <trim_type/>
+        <lower_upper/>
+        <padding_type>gauche</padding_type>
+        <pad_char>0</pad_char>
+        <pad_len>5</pad_len>
+        <init_cap/>
+        <mask_xml/>
+        <digits/>
+        <remove_special_characters/>
+      </field>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -1657,7 +1702,7 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>560</xloc>
+      <xloc>272</xloc>
       <yloc>208</yloc>
       <draw>Y</draw>
     </GUI>
