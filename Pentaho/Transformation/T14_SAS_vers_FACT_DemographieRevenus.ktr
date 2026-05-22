@@ -523,31 +523,24 @@
     <fields>
       <field>
         <name>code_insee</name>
-        <rename/>
       </field>
       <field>
         <name>anneedata</name>
-        <rename/>
       </field>
       <field>
         <name>popjeunes6579</name>
-        <rename/>
       </field>
       <field>
         <name>popages80plus</name>
-        <rename/>
       </field>
       <field>
         <name>nbrefoyers</name>
-        <rename/>
       </field>
       <field>
         <name>revtotalfiscal</name>
-        <rename/>
       </field>
       <field>
         <name>id_geographie</name>
-        <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
@@ -587,227 +580,6 @@
     <GUI>
       <xloc>384</xloc>
       <yloc>496</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Lire ircom</name>
-    <type>TableInput</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Ehpad</connection>
-    <sql>SELECT 
-    COALESCE(rev.codecommuneinsee, pop.codecommuneinsee) AS code_insee,
-    2021 AS anneedata,
-    COALESCE(pop.population6579::text, '0') AS popjeunes6579,
-    COALESCE(pop.population80plus::text, '0') AS popages80plus,
-    COALESCE(rev.nbfoyersfiscaux, '0') AS nbrefoyers,
-    COALESCE(rev.revenufiscaltotal, '0') AS revtotalfiscal,
-    dim.idlocalisation AS id_geographie
-FROM (
-    SELECT 
-        CONCAT(LEFT(dep, 2), commune) AS codecommuneinsee,
-        nb_foyers AS nbfoyersfiscaux, 
-        revenu_fiscal_total AS revenufiscaltotal
-    FROM public.ircom_communes
-    WHERE TRIM(LOWER(tranche_revenu)) = 'total'
-) rev
-FULL OUTER JOIN (
-    SELECT 
-        LPAD(insee::text, 5, '0') AS codecommuneinsee,
-        SUM(f65_79::numeric) + SUM(h65_79::numeric) AS population6579,
-        SUM("F80+"::numeric) + SUM("H80+"::numeric) AS population80plus
-    FROM public.inseeAge
-    GROUP BY LPAD(insee::text, 5, '0')
-) pop 
-ON rev.codecommuneinsee = pop.codecommuneinsee
-LEFT JOIN public.dimlocalisationgeo dim ON COALESCE(rev.codecommuneinsee, pop.codecommuneinsee) = dim.code_insee;</sql>
-    <limit>0</limit>
-    <lookup/>
-    <execute_each_row>N</execute_each_row>
-    <variables_active>N</variables_active>
-    <lazy_conversion_active>N</lazy_conversion_active>
-    <cached_row_meta_active>N</cached_row_meta_active>
-    <row-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>code_insee</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>code_insee</comments>
-        <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>anneedata</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>anneedata</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>popjeunes6579</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>popjeunes6579</comments>
-        <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>popages80plus</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>popages80plus</comments>
-        <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>nbrefoyers</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>nbrefoyers</comments>
-        <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>String</type>
-        <storagetype>normal</storagetype>
-        <name>revtotalfiscal</name>
-        <length>2147483647</length>
-        <precision>-1</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>revtotalfiscal</comments>
-        <conversion_Mask/>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-      <value-meta>
-        <type>Integer</type>
-        <storagetype>normal</storagetype>
-        <name>id_geographie</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>Extraction depuis table ircom_communes</origin>
-        <comments>id_geographie</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
-        <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol>,</grouping_symbol>
-        <currency_symbol/>
-        <trim_type>none</trim_type>
-        <case_insensitive>N</case_insensitive>
-        <collator_disabled>Y</collator_disabled>
-        <collator_strength>0</collator_strength>
-        <sort_descending>N</sort_descending>
-        <output_padding>N</output_padding>
-        <date_format_lenient>N</date_format_lenient>
-        <date_format_locale>fr_FR</date_format_locale>
-        <date_format_timezone>Europe/Paris</date_format_timezone>
-        <lenient_string_to_number>N</lenient_string_to_number>
-      </value-meta>
-    </row-meta>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>160</xloc>
-      <yloc>432</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -887,6 +659,229 @@ LEFT JOIN public.dimlocalisationgeo dim ON COALESCE(rev.codecommuneinsee, pop.co
     <GUI>
       <xloc>560</xloc>
       <yloc>368</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Lire ircom</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <sql>SELECT 
+    COALESCE(rev.codecommuneinsee, pop.codecommuneinsee) AS code_insee,
+    2021 AS anneedata,
+    COALESCE(pop.population6579, 0) AS popjeunes6579,
+    COALESCE(pop.population80plus, 0) AS popages80plus,
+    COALESCE(rev.nbfoyersfiscaux::numeric::integer, 0) AS nbrefoyers,
+    COALESCE(rev.revenufiscaltotal::numeric::bigint, 0) AS revtotalfiscal,
+    dim.idlocalisation AS id_geographie
+FROM (
+    SELECT 
+        LPAD(CONCAT(TRIM(dep), TRIM(commune)), 5, '0') AS codecommuneinsee,
+        SUM(nb_foyers::numeric) AS nbfoyersfiscaux, 
+        SUM(revenu_fiscal_total::numeric) AS revenufiscaltotal
+    FROM public.ircom_communes
+    WHERE TRIM(LOWER(tranche_revenu)) = 'total'
+    GROUP BY LPAD(CONCAT(TRIM(dep), TRIM(commune)), 5, '0')
+) rev
+FULL OUTER JOIN (
+    SELECT 
+        LPAD(insee::text, 5, '0') AS codecommuneinsee,
+        SUM(f65_79::numeric + h65_79::numeric)::integer AS population6579,
+        SUM("F80+"::numeric + "H80+"::numeric)::integer AS population80plus
+    FROM public.inseeAge
+    GROUP BY LPAD(insee::text, 5, '0')
+) pop 
+ON rev.codecommuneinsee = pop.codecommuneinsee
+LEFT JOIN public.dimlocalisationgeo dim 
+ON COALESCE(rev.codecommuneinsee, pop.codecommuneinsee) = dim.code_insee;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>code_insee</name>
+        <length>2147483647</length>
+        <precision>-1</precision>
+        <origin>Lire ircom</origin>
+        <comments>code_insee</comments>
+        <conversion_Mask/>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>anneedata</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Lire ircom</origin>
+        <comments>anneedata</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>popjeunes6579</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Lire ircom</origin>
+        <comments>popjeunes6579</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>popages80plus</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Lire ircom</origin>
+        <comments>popages80plus</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>nbrefoyers</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Lire ircom</origin>
+        <comments>nbrefoyers</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>revtotalfiscal</name>
+        <length>15</length>
+        <precision>0</precision>
+        <origin>Lire ircom</origin>
+        <comments>revtotalfiscal</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_geographie</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Lire ircom</origin>
+        <comments>id_geographie</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+    </row-meta>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>160</xloc>
+      <yloc>432</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
