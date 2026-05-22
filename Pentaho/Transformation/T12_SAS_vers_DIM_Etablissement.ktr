@@ -512,18 +512,20 @@
     </partitioning>
     <fields>
       <field>
-        <name>nofinesset</name>
-      </field>
-      <field>
         <name>title</name>
-        <rename>raison_sociale</rename>
-      </field>
-      <field>
-        <name>legal_status</name>
+        <rename>nomentite</rename>
       </field>
       <field>
         <name>coordinates_gestionnaire</name>
-        <rename>gestionnaire</rename>
+        <rename>operateur</rename>
+      </field>
+      <field>
+        <name>nofinesset</name>
+        <rename>nofiness</rename>
+      </field>
+      <field>
+        <name>legal_status</name>
+        <rename>statutjuridique</rename>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
@@ -607,14 +609,14 @@ WHERE IsEHPAD = 'VRAI'</sql>
     <cached_row_meta_active>N</cached_row_meta_active>
     <row-meta>
       <value-meta>
-        <type>String</type>
+        <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>id</name>
-        <length>255</length>
-        <precision>-1</precision>
+        <length>9</length>
+        <precision>0</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>id</comments>
-        <conversion_Mask/>
+        <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
         <currency_symbol/>
@@ -656,7 +658,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>updatedat</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>updatedat</comments>
@@ -679,7 +681,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>nofinesset</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>nofinesset</comments>
@@ -699,14 +701,14 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
       <value-meta>
-        <type>String</type>
+        <type>Integer</type>
         <storagetype>normal</storagetype>
         <name>capacity</name>
-        <length>255</length>
-        <precision>-1</precision>
+        <length>9</length>
+        <precision>0</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>capacity</comments>
-        <conversion_Mask/>
+        <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
         <currency_symbol/>
@@ -725,7 +727,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>legal_status</name>
-        <length>255</length>
+        <length>100</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>legal_status</comments>
@@ -748,7 +750,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isviatrajectoire</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isviatrajectoire</comments>
@@ -771,7 +773,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isehpad</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isehpad</comments>
@@ -794,7 +796,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isehpa</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isehpa</comments>
@@ -817,7 +819,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isesld</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isesld</comments>
@@ -840,7 +842,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isra</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isra</comments>
@@ -863,7 +865,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isaja</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isaja</comments>
@@ -886,7 +888,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ishcompl</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ishcompl</comments>
@@ -909,7 +911,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ishtempo</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ishtempo</comments>
@@ -932,7 +934,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isacc_jour</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isacc_jour</comments>
@@ -955,7 +957,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isacc_nuit</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isacc_nuit</comments>
@@ -978,7 +980,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ishab_aide_soc</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ishab_aide_soc</comments>
@@ -1001,7 +1003,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isconv_apl</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isconv_apl</comments>
@@ -1024,7 +1026,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isalzh</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isalzh</comments>
@@ -1047,7 +1049,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isuhr</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isuhr</comments>
@@ -1070,7 +1072,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ispasa</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ispasa</comments>
@@ -1093,7 +1095,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ispuv</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ispuv</comments>
@@ -1116,7 +1118,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isf1</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isf1</comments>
@@ -1139,7 +1141,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isf1bis</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isf1bis</comments>
@@ -1162,7 +1164,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>isf2</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>isf2</comments>
@@ -1185,7 +1187,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>cerfa</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>cerfa</comments>
@@ -1208,7 +1210,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>prixmin</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>prixmin</comments>
@@ -1230,11 +1232,11 @@ WHERE IsEHPAD = 'VRAI'</sql>
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>coordinates_id</name>
-        <length>255</length>
+        <name>coordinates__id</name>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
-        <comments>coordinates_id</comments>
+        <comments>coordinates__id</comments>
         <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
@@ -1277,7 +1279,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_ispublished</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_ispublished</comments>
@@ -1300,7 +1302,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_createdat</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_createdat</comments>
@@ -1323,7 +1325,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_updatedat</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_updatedat</comments>
@@ -1369,7 +1371,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_postcode</name>
-        <length>255</length>
+        <length>20</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_postcode</comments>
@@ -1392,7 +1394,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_deptcode</name>
-        <length>255</length>
+        <length>10</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_deptcode</comments>
@@ -1415,7 +1417,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_deptname</name>
-        <length>255</length>
+        <length>100</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_deptname</comments>
@@ -1438,7 +1440,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_city</name>
-        <length>255</length>
+        <length>100</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_city</comments>
@@ -1461,7 +1463,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_phone</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_phone</comments>
@@ -1553,7 +1555,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_latitude</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_latitude</comments>
@@ -1576,7 +1578,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>coordinates_longitude</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>coordinates_longitude</comments>
@@ -1598,11 +1600,11 @@ WHERE IsEHPAD = 'VRAI'</sql>
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>ehpadprice_id</name>
-        <length>255</length>
+        <name>ehpadprice__id</name>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
-        <comments>ehpadprice_id</comments>
+        <comments>ehpadprice__id</comments>
         <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
@@ -1622,7 +1624,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_updatedat</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_updatedat</comments>
@@ -1645,7 +1647,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebpermcs</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebpermcs</comments>
@@ -1668,7 +1670,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebpermcd</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebpermcd</comments>
@@ -1691,7 +1693,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebpermcsa</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebpermcsa</comments>
@@ -1714,7 +1716,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebpermcda</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebpermcda</comments>
@@ -1737,7 +1739,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebtempcs</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebtempcs</comments>
@@ -1760,7 +1762,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebtempcd</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebtempcd</comments>
@@ -1783,7 +1785,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebtempcsa</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebtempcsa</comments>
@@ -1806,7 +1808,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_prixhebtempcda</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_prixhebtempcda</comments>
@@ -1829,7 +1831,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_tarifhebjour</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_tarifhebjour</comments>
@@ -1852,7 +1854,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_tarifgir12</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_tarifgir12</comments>
@@ -1875,7 +1877,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_tarifgir34</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_tarifgir34</comments>
@@ -1898,7 +1900,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>ehpadprice_tarifgir56</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>ehpadprice_tarifgir56</comments>
@@ -1966,11 +1968,11 @@ WHERE IsEHPAD = 'VRAI'</sql>
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>raprice_id</name>
-        <length>255</length>
+        <name>raprice__id</name>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
-        <comments>raprice_id</comments>
+        <comments>raprice__id</comments>
         <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
@@ -1990,7 +1992,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_updatedat</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_updatedat</comments>
@@ -2013,7 +2015,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_prixf1</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_prixf1</comments>
@@ -2036,7 +2038,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_prixf1ash</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_prixf1ash</comments>
@@ -2059,7 +2061,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_prixf1bis</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_prixf1bis</comments>
@@ -2082,7 +2084,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_prixf1bisash</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_prixf1bisash</comments>
@@ -2105,7 +2107,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_prixf2</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_prixf2</comments>
@@ -2128,7 +2130,7 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice_prixf2ash</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice_prixf2ash</comments>
@@ -2197,10 +2199,33 @@ WHERE IsEHPAD = 'VRAI'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>raprice</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire SAS etablissement</origin>
         <comments>raprice</comments>
+        <conversion_Mask/>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol>,</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>fr_FR</date_format_locale>
+        <date_format_timezone>Europe/Paris</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>codepostal</name>
+        <length>20</length>
+        <precision>-1</precision>
+        <origin>Lire SAS etablissement</origin>
+        <comments>codepostal</comments>
         <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
