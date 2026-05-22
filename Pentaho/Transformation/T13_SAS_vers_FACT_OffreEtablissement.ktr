@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>T13_SAS_vers_FACT_OffreEtablissement</name>
+    <name>Alimentation fact_offre_etablissement</name>
     <description/>
     <extended_description/>
     <trans_version/>
     <trans_type>Normal</trans_type>
-    <trans_status>0</trans_status>
     <directory>/</directory>
     <parameters>
     </parameters>
@@ -489,14 +488,34 @@
   </connection>
   <order>
     <hop>
-      <from>Lire SAS etablissement</from>
-      <to>Insertion dans table factoffreetab</to>
+      <from>id_etablissement</from>
+      <to>code_commune_insee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>code_commune_insee</from>
+      <to>id_geographie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>id_geographie</from>
+      <to>Altération structure flux</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Altération structure flux</from>
+      <to>Insertion dans factoffreetab</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Extraction depuis table base_etablissements</from>
+      <to>id_etablissement</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>Insertion dans table factoffreetab</name>
-    <type>TableOutput</type>
+    <name>Altération structure flux</name>
+    <type>SelectValues</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -505,24 +524,40 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>Ehpad</connection>
-    <schema>public</schema>
-    <table>factoffreetab</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>N</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
     <fields>
+      <field>
+        <name>nofinesset</name>
+        <rename/>
+      </field>
+      <field>
+        <name>prix_cs</name>
+        <rename>prixhebpermcs</rename>
+      </field>
+      <field>
+        <name>prix_cd</name>
+        <rename>prixhebpermcd</rename>
+      </field>
+      <field>
+        <name>code_postal</name>
+        <rename>code_postal</rename>
+      </field>
+      <field>
+        <name>ville</name>
+        <rename/>
+      </field>
+      <field>
+        <name>id_etablissement</name>
+        <rename>idetat</rename>
+      </field>
+      <field>
+        <name>code_insee_trouve</name>
+        <rename>code_insee</rename>
+      </field>
+      <field>
+        <name>id_geographie</name>
+        <rename>idprest</rename>
+      </field>
+      <select_unspecified>N</select_unspecified>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -533,13 +568,13 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>528</xloc>
-      <yloc>336</yloc>
+      <xloc>608</xloc>
+      <yloc>176</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>Lire SAS etablissement</name>
+    <name>Extraction depuis table base_etablissements</name>
     <type>TableInput</type>
     <description/>
     <distribute>Y</distribute>
@@ -551,17 +586,14 @@
     </partitioning>
     <connection>Ehpad</connection>
     <sql>SELECT 
-    dim.idstruct AS idetat,
-    1 AS idprest,
-    CAST(NULLIF(b.ehpadPrice_prixHebPermCs, 'NA') AS numeric) AS prixhebpermcs,
-    CAST(NULLIF(b.ehpadPrice_prixHebPermCd, 'NA') AS numeric) AS prixhebpermcd,
-    b.coordinates_postcode AS code_postal,
-    dimgeo.code_insee
-FROM public.base_etablissements b
-LEFT JOIN public.dimstruct dim ON b.nofinesset = dim.nofiness
-LEFT JOIN public.correspondance_code_communepostal corr ON LOWER(b.coordinates_city) = LOWER(corr.libelle_acheminement)
-LEFT JOIN public.dimlocalisationgeo dimgeo ON corr.code_commune_insee = dimgeo.code_insee
-WHERE b.IsEHPAD = 'true'</sql>
+    nofinesset, 
+    capacity, 
+    CAST(NULLIF(ehpadPrice_prixHebPermCs, 'NA') AS NUMERIC) AS prix_cs, 
+    CAST(NULLIF(ehpadPrice_prixHebPermCd, 'NA') AS NUMERIC) AS prix_cd,
+    coordinates_postcode AS code_postal,
+    coordinates_city AS ville
+FROM public.base_etablissements 
+WHERE isehpad = 'VRAI';</sql>
     <limit>0</limit>
     <lookup/>
     <execute_each_row>N</execute_each_row>
@@ -570,14 +602,14 @@ WHERE b.IsEHPAD = 'true'</sql>
     <cached_row_meta_active>N</cached_row_meta_active>
     <row-meta>
       <value-meta>
-        <type>Integer</type>
+        <type>String</type>
         <storagetype>normal</storagetype>
-        <name>idetat</name>
-        <length>9</length>
-        <precision>0</precision>
-        <origin>Lire SAS etablissement</origin>
-        <comments>idetat</comments>
-        <conversion_Mask>####0;-####0</conversion_Mask>
+        <name>nofinesset</name>
+        <length>50</length>
+        <precision>-1</precision>
+        <origin>Extraction depuis table base_etablissements</origin>
+        <comments>nofinesset</comments>
+        <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
         <currency_symbol/>
@@ -595,11 +627,11 @@ WHERE b.IsEHPAD = 'true'</sql>
       <value-meta>
         <type>Integer</type>
         <storagetype>normal</storagetype>
-        <name>idprest</name>
+        <name>capacity</name>
         <length>9</length>
         <precision>0</precision>
-        <origin>Lire SAS etablissement</origin>
-        <comments>idprest</comments>
+        <origin>Extraction depuis table base_etablissements</origin>
+        <comments>capacity</comments>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
@@ -618,11 +650,11 @@ WHERE b.IsEHPAD = 'true'</sql>
       <value-meta>
         <type>BigNumber</type>
         <storagetype>normal</storagetype>
-        <name>prixhebpermcs</name>
+        <name>prix_cs</name>
         <length>-1</length>
         <precision>-1</precision>
-        <origin>Lire SAS etablissement</origin>
-        <comments>prixhebpermcs</comments>
+        <origin>Extraction depuis table base_etablissements</origin>
+        <comments>prix_cs</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol/>
@@ -641,11 +673,11 @@ WHERE b.IsEHPAD = 'true'</sql>
       <value-meta>
         <type>BigNumber</type>
         <storagetype>normal</storagetype>
-        <name>prixhebpermcd</name>
+        <name>prix_cd</name>
         <length>-1</length>
         <precision>-1</precision>
-        <origin>Lire SAS etablissement</origin>
-        <comments>prixhebpermcd</comments>
+        <origin>Extraction depuis table base_etablissements</origin>
+        <comments>prix_cd</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol/>
@@ -665,9 +697,9 @@ WHERE b.IsEHPAD = 'true'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>code_postal</name>
-        <length>255</length>
+        <length>20</length>
         <precision>-1</precision>
-        <origin>Lire SAS etablissement</origin>
+        <origin>Extraction depuis table base_etablissements</origin>
         <comments>code_postal</comments>
         <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
@@ -687,11 +719,11 @@ WHERE b.IsEHPAD = 'true'</sql>
       <value-meta>
         <type>String</type>
         <storagetype>normal</storagetype>
-        <name>code_insee</name>
-        <length>255</length>
+        <name>ville</name>
+        <length>100</length>
         <precision>-1</precision>
-        <origin>Lire SAS etablissement</origin>
-        <comments>code_insee</comments>
+        <origin>Extraction depuis table base_etablissements</origin>
+        <comments>ville</comments>
         <conversion_Mask/>
         <decimal_symbol>.</decimal_symbol>
         <grouping_symbol>,</grouping_symbol>
@@ -717,7 +749,225 @@ WHERE b.IsEHPAD = 'true'</sql>
       </output>
     </remotesteps>
     <GUI>
-      <xloc>288</xloc>
+      <xloc>160</xloc>
+      <yloc>336</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Insertion dans factoffreetab</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <schema>public</schema>
+    <table>factoffreetab</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>idetat</column_name>
+        <stream_name>idetat</stream_name>
+      </field>
+      <field>
+        <column_name>idprest</column_name>
+        <stream_name>idprest</stream_name>
+      </field>
+      <field>
+        <column_name>prixhebpermcs</column_name>
+        <stream_name>prixhebpermcs</stream_name>
+      </field>
+      <field>
+        <column_name>prixhebpermcd</column_name>
+        <stream_name>prixhebpermcd</stream_name>
+      </field>
+      <field>
+        <column_name>code_postal</column_name>
+        <stream_name>code_postal</stream_name>
+      </field>
+      <field>
+        <column_name>code_insee</column_name>
+        <stream_name>code_insee</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>176</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>code_commune_insee</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>public</schema>
+      <table>correspondance_code_communepostal</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>code_postal</name>
+        <field>code_postal</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>ville</name>
+        <field>libelle_acheminement</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>code_commune_insee</name>
+        <rename>code_insee_trouve</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>464</xloc>
+      <yloc>336</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>id_etablissement</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>public</schema>
+      <table>dimstruct</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <key>
+        <name>nofinesset</name>
+        <field>nofiness</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>idstruct</name>
+        <rename>id_etablissement</rename>
+        <default/>
+        <type>Integer</type>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>256</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>id_geographie</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <cache>N</cache>
+    <cache_load_all>N</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema>public</schema>
+      <table>dimlocalisationgeo</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key>
+        <name>code_insee_trouve</name>
+        <field>code_insee</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>idlocalisation</name>
+        <rename>id_geographie</rename>
+        <default/>
+        <type>Integer</type>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>608</xloc>
       <yloc>336</yloc>
       <draw>Y</draw>
     </GUI>
