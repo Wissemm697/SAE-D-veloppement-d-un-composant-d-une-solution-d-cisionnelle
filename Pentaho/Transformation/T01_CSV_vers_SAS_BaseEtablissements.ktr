@@ -626,7 +626,7 @@
       </field>
       <field>
         <name>coordinates._id</name>
-        <rename>coordinates_id</rename>
+        <rename>coordinates__id</rename>
       </field>
       <field>
         <name>coordinates.title</name>
@@ -690,7 +690,7 @@
       </field>
       <field>
         <name>ehpadPrice._id</name>
-        <rename>ehpadPrice_id</rename>
+        <rename>ehpadPrice__id</rename>
       </field>
       <field>
         <name>ehpadPrice.updatedAt</name>
@@ -754,7 +754,7 @@
       </field>
       <field>
         <name>raPrice._id</name>
-        <rename>raPrice_id</rename>
+        <rename>raPrice__id</rename>
       </field>
       <field>
         <name>raPrice.updatedAt</name>
@@ -794,6 +794,10 @@
       </field>
       <field>
         <name>raPrice</name>
+        <rename/>
+      </field>
+      <field>
+        <name>codepostal</name>
         <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
@@ -880,15 +884,15 @@
     <parallel>N</parallel>
     <newline_possible>N</newline_possible>
     <format>mixed</format>
-    <encoding>UTF-8</encoding>
+    <encoding>ISO-8859-1</encoding>
     <fields>
       <field>
         <name>_id</name>
-        <type>String</type>
+        <type>Integer</type>
         <format>#</format>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>15</length>
         <precision>0</precision>
         <trim_type>none</trim_type>
@@ -897,10 +901,10 @@
         <name>title</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>60</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>59</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -908,20 +912,20 @@
         <name>updatedAt</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>24</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>16</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>noFinesset</name>
-        <type>String</type>
+        <type>Integer</type>
         <format>#</format>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>15</length>
         <precision>0</precision>
         <trim_type>none</trim_type>
@@ -930,9 +934,9 @@
         <name>capacity</name>
         <type>Integer</type>
         <format>#</format>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>15</length>
         <precision>0</precision>
         <trim_type>none</trim_type>
@@ -941,219 +945,219 @@
         <name>legal_status</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>19</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>18</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>isViaTrajectoire</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsEHPAD</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>10</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsEHPA</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsESLD</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsRA</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsAJA</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsHCOMPL</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsHTEMPO</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsACC_JOUR</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsACC_NUIT</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsHAB_AIDE_SOC</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsCONV_APL</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsALZH</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsUHR</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsPASA</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsPUV</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsF1</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsF1Bis</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>IsF2</name>
-        <type>Boolean</type>
+        <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>-1</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1161,9 +1165,9 @@
         <name>cerfa</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1172,9 +1176,9 @@
         <name>prixMin</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>7</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1183,9 +1187,9 @@
         <name>coordinates._id</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1194,9 +1198,9 @@
         <name>coordinates.title</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1205,9 +1209,9 @@
         <name>coordinates.isPublished</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1216,9 +1220,9 @@
         <name>coordinates.createdAt</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1227,9 +1231,9 @@
         <name>coordinates.updatedAt</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1238,9 +1242,9 @@
         <name>coordinates.street</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>43</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1249,20 +1253,20 @@
         <name>coordinates.postcode</name>
         <type>String</type>
         <format>#</format>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>15</length>
         <precision>0</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>coordinates.deptcode</name>
-        <type>String</type>
+        <type>Integer</type>
         <format>#</format>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>15</length>
         <precision>0</precision>
         <trim_type>none</trim_type>
@@ -1271,9 +1275,9 @@
         <name>coordinates.deptname</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>3</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1282,9 +1286,9 @@
         <name>coordinates.city</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>24</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1293,9 +1297,9 @@
         <name>coordinates.phone</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>14</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1304,9 +1308,9 @@
         <name>coordinates.emailContact</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>38</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1315,10 +1319,10 @@
         <name>coordinates.gestionnaire</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>50</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>49</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1326,9 +1330,9 @@
         <name>coordinates.website</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>106</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1337,32 +1341,32 @@
         <name>coordinates.latitude</name>
         <type>String</type>
         <format>#.#</format>
-        <currency>€</currency>
+        <currency>EUR</currency>
         <decimal>.</decimal>
         <group>,</group>
-        <length>15</length>
-        <precision>0</precision>
+        <length>18</length>
+        <precision>15</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>coordinates.longitude</name>
         <type>String</type>
         <format>#.#</format>
-        <currency>€</currency>
+        <currency>EUR</currency>
         <decimal>.</decimal>
         <group>,</group>
-        <length>15</length>
-        <precision>0</precision>
+        <length>17</length>
+        <precision>15</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>ehpadPrice._id</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>9</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>8</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1370,9 +1374,9 @@
         <name>ehpadPrice.updatedAt</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>24</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1381,9 +1385,9 @@
         <name>ehpadPrice.prixHebPermCs</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1392,9 +1396,9 @@
         <name>ehpadPrice.prixHebPermCd</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1403,9 +1407,9 @@
         <name>ehpadPrice.prixHebPermCsa</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1414,9 +1418,9 @@
         <name>ehpadPrice.prixHebPermCda</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1425,9 +1429,9 @@
         <name>ehpadPrice.prixHebTempCs</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>6</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1436,9 +1440,9 @@
         <name>ehpadPrice.prixHebTempCd</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1447,9 +1451,9 @@
         <name>ehpadPrice.prixHebTempCsa</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1458,9 +1462,9 @@
         <name>ehpadPrice.prixHebTempCda</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1469,9 +1473,9 @@
         <name>ehpadPrice.tarifHebJour</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1480,9 +1484,9 @@
         <name>ehpadPrice.tarifGir12</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1491,9 +1495,9 @@
         <name>ehpadPrice.tarifGir34</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>5</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1502,9 +1506,9 @@
         <name>ehpadPrice.tarifGir56</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>4</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1513,10 +1517,10 @@
         <name>ehpadPrice.autrePrestation</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>394</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>5000</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1524,10 +1528,10 @@
         <name>ehpadPrice.autreTarifPrest</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>514</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>5000</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1535,10 +1539,10 @@
         <name>raPrice._id</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>9</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>8</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1546,9 +1550,9 @@
         <name>raPrice.updatedAt</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>24</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1557,9 +1561,9 @@
         <name>raPrice.PrixF1</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>7</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1568,9 +1572,9 @@
         <name>raPrice.PrixF1ASH</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>3</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1579,9 +1583,9 @@
         <name>raPrice.PrixF1Bis</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>6</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1590,9 +1594,9 @@
         <name>raPrice.PrixF1BisASH</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>3</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1601,9 +1605,9 @@
         <name>raPrice.PrixF2</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>7</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1612,9 +1616,9 @@
         <name>raPrice.PrixF2ASH</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>3</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
@@ -1623,10 +1627,10 @@
         <name>raPrice.autreTarifPrest</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>389</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>5000</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1634,10 +1638,10 @@
         <name>raPrice.prestObligatoire</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
-        <length>1227</length>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>1189</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
@@ -1645,9 +1649,9 @@
         <name>raPrice</name>
         <type>String</type>
         <format/>
-        <currency>€</currency>
-        <decimal>,</decimal>
-        <group> </group>
+        <currency>EUR</currency>
+        <decimal>.</decimal>
+        <group>,</group>
         <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>

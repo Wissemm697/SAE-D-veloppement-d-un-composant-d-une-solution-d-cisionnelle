@@ -706,6 +706,58 @@
     </GUI>
   </step>
   <step>
+    <name>Insertion dans table mapetatprest</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>Ehpad</connection>
+    <schema>public</schema>
+    <table>mapetatprest</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>N</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>id_etablissement</column_name>
+        <stream_name>id_etablissement</stream_name>
+      </field>
+      <field>
+        <column_name>id_prestation</column_name>
+        <stream_name>id_prestation</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>896</xloc>
+      <yloc>240</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
     <name>Lire Table SAS etablissement</name>
     <type>TableInput</type>
     <description/>
@@ -717,11 +769,11 @@
       <schema_name/>
     </partitioning>
     <connection>Ehpad</connection>
-    <sql>SELECT nofinesset, LOWER(ehpadPrice_autrePrestation) AS ehpadPrice_autrePrestation
+    <sql>SELECT nofinesset, TRIM(LOWER(ehpadPrice_autrePrestation)) AS ehpadPrice_autrePrestation
 FROM public.base_etablissements
-WHERE IsEHPAD = 'VRAI'
-AND ehpadPrice_autrePrestation IS NOT NULL
-AND ehpadPrice_autrePrestation NOT LIKE '%NA%'</sql>
+WHERE isehpad = 'VRAI'
+  AND ehpadPrice_autrePrestation IS NOT NULL
+  AND ehpadPrice_autrePrestation NOT LIKE '%NA%';</sql>
     <limit>0</limit>
     <lookup/>
     <execute_each_row>N</execute_each_row>
@@ -733,7 +785,7 @@ AND ehpadPrice_autrePrestation NOT LIKE '%NA%'</sql>
         <type>String</type>
         <storagetype>normal</storagetype>
         <name>nofinesset</name>
-        <length>255</length>
+        <length>50</length>
         <precision>-1</precision>
         <origin>Lire Table SAS etablissement</origin>
         <comments>nofinesset</comments>
@@ -787,50 +839,6 @@ AND ehpadPrice_autrePrestation NOT LIKE '%NA%'</sql>
     <GUI>
       <xloc>112</xloc>
       <yloc>320</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Insertion dans table mapetatprest</name>
-    <type>TableOutput</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>Ehpad</connection>
-    <schema>public</schema>
-    <table>mapetatprest</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>N</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>896</xloc>
-      <yloc>240</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1148,15 +1156,15 @@ AND ehpadPrice_autrePrestation NOT LIKE '%NA%'</sql>
       <table>dimstruct</table>
       <orderby/>
       <fail_on_multiple>N</fail_on_multiple>
-      <eat_row_on_failure>N</eat_row_on_failure>
+      <eat_row_on_failure>Y</eat_row_on_failure>
       <key>
         <name>nofinesset</name>
-        <field>nofinesset</field>
+        <field>nofiness</field>
         <condition>=</condition>
         <name2/>
       </key>
       <value>
-        <name>id_etablissement</name>
+        <name>idstruct</name>
         <rename>id_etablissement</rename>
         <default/>
         <type>Integer</type>
@@ -1204,7 +1212,7 @@ AND ehpadPrice_autrePrestation NOT LIKE '%NA%'</sql>
         <name2/>
       </key>
       <value>
-        <name>id_prestation</name>
+        <name>idoffre</name>
         <rename>id_prestation</rename>
         <default/>
         <type>Integer</type>
